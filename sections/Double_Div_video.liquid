@@ -1,0 +1,41 @@
+
+
+{% assign  VideoImage = product.metafields.custom.double_div_video.value %}
+{% assign FirstData = VideoImage.image_video_one %}
+{% assign SecondData = VideoImage.image_video_two %}
+
+{% if VideoImage %}
+
+
+<div class="max-w-[100vw] mx-auto min-h-[80vh] px-[3vw] lg:px-[5vw] py-8     ">
+
+    <div class="w-full min-h-[70vh] gridkResponsiveSSS  gap-6   ">
+
+        <!-- First Div -->
+<div class="h-full w-full col-span-1  rounded-2xl ">
+    
+
+    <img src="{{  FirstData.value |image_url}}" alt="alt" class="h-full w-full object-cover rounded-2xl">
+
+
+
+
+
+</div>
+
+<!-- Second Div -->
+    <div class="h-full w-full col-span-2   rounded-2xl">
+        
+
+        {{ SecondData.value | video_tag:  autoplay: true, loop:true, class: 'w-full h-full rounded-2xl object-cover aspect-video' }}
+
+
+    </div>
+
+        </div>
+
+</div>
+
+    {% endif %}
+
+

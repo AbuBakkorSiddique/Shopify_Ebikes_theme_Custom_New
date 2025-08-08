@@ -1,0 +1,173 @@
+
+
+<div class="max-w-[100vw] mx-auto h-auto  px-[3vw]  lg:px-[5vw] gap-3 py-4  md:py-10  mt-2 md:mt-5 text-center" style=" display:flex; flex-direction:column;justify-content:center; align-items:center;">
+
+
+<!-- Heading -->
+<p class="text-[22px]  md:text-[28px] lg:text-[35] poppins-extrabold"> {{ section.settings.Heading }}</p>
+
+<!-- Paragrph-->
+<p class="text-[16px] poppins-regular"> {{section.settings.paragraph }} </p>
+
+
+<!-- Countdown Timer -->
+
+<div class="flex flex-row  justify-center items-end gap-5   w-fit mx-auto p-4">
+  <div class="text-center border border-black p-2 ">
+    
+    <div id="days" class="text-[18px] md:text-[24px] font-bold text-black poppins-semibold">00</div>
+    <div class="text-[12px] md:text-[16px] text-black  poppins-regular">Days</div>
+  </div>
+
+  <div class="text-center border border-black p-2 ">
+
+    <div id="hours" class=" text-[18px] md:text-[24px] font-bold text-black poppins-semibold">00</div>
+        <div class="text-[12px] md:text-[16px] text-black  poppins-regular">Hours</div>
+  </div>
+
+  <div class="text-center border border-black  p-2">
+   
+    <div id="minutes" class="text-[18px] md:text-[24px] font-bold text-black poppins-semibold">00</div>
+     <div class="text-[12px] md:text-[16px] text-black  poppins-regular">Minutes</div>
+  </div>
+
+  <div class="text-center  border border-black p-2">
+  
+    <div id="seconds" class="text-[18px] md:text-[24px] font-bold text-black poppins-semibold ">00</div>
+      <div class="text-[12px] md:text-[16px] text-black  poppins-regular">Seconds</div>
+  </div>
+</div>
+
+<!-- Three Div Little -->
+
+<div class="flex flex-row justify-center items-center w-full h-auto  gap-5 ">
+
+
+    <!-- first Div -->
+
+    <div class="flex flex-col justify-start items-start">
+       {% if section.settings.firstImage %}
+        <img src="{{ section.settings.firstImage | image_url }}" alt="" class="h-[20vh] w-[20vw] md:w-[10vw] border ">
+
+
+        {%endif %}
+
+       
+
+    </div>
+    <!--- secont div -->
+    
+    <div class="flex flex-col justify-start items-start">
+            {% if section.settings.SecondImage %}
+        <img src="{{ section.settings.SecondImage | image_url }}" alt="" class="h-[20vh] w-[20vw] md:w-[10vw] border ">
+
+    
+        {%endif %}
+     
+
+    </div>
+
+    <!--- THird Div --->
+
+    
+    <div class="flex flex-col justify-start items-start">
+        {% if section.settings.ThirdImage %}
+        <img src="{{ section.settings.ThirdImage | image_url }}" alt="" class="h-[20vh] w-[20vw] md:w-[10vw] border ">
+
+    
+        {%endif %}
+  
+    </div>
+
+</div>
+
+</div>
+
+
+
+{% schema %}
+{
+
+"name": "Count Down Area ",
+"settings": [
+
+    {
+    "type": "text",
+    "id": "Heading",
+    "label": "Heading",
+    "default":"🌞Summer Deal🍦🌴"
+    
+    },
+    {
+    
+    "type": "text",
+    "id": "paragraph",
+    "label": "Paragraph",
+    "default":"Get the sleek and powerful EC Compact now with £400 OFF – for a limited time only!😎🍉"
+    
+    },
+    {
+    "type": "image_picker",
+    "id": "firstImage",
+    "label": "FIrst Image"
+    
+    },
+      {
+    "type": "image_picker",
+    "id": "SecondImage",
+    "label": "Second Image"
+    
+    },
+      {
+    "type": "image_picker",
+    "id": "ThirdImage",
+    "label": "Third Image"
+    
+    }
+],
+"presets": [{
+
+"name": "Count Down Area "
+}]
+
+
+
+}
+
+{% endschema %}
+
+
+
+
+
+<script>
+  // Set target date (you can change it as needed)
+  const targetDate = new Date();
+  targetDate.setDate(targetDate.getDate() + 3); // 3 days later
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+      document.getElementById("days").textContent = "00";
+      document.getElementById("hours").textContent = "00";
+      document.getElementById("minutes").textContent = "00";
+      document.getElementById("seconds").textContent = "00";
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("days").textContent = String(days).padStart(2, "0");
+    document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+    document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+    document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+  }
+
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+</script>

@@ -1,0 +1,370 @@
+<style>
+.SectionMainDiv{
+
+    background-color:{{section.settings.section_Bg_Color}};
+
+}
+
+
+
+</style>
+
+
+<div class="SectionMainDiv max-w-[100vw] mx-auto h-auto  px-[3vw] lg:px-[5vw] py-5 flex flex-col  justify-center items-center gap-5 ">
+
+
+    <!-- Heading and Toogle Area -->
+    <div class="w-full min-h-[14vh]  flex   text-center flex-row justify-between items-center">
+
+        <!-- Heading -->
+<div class="">
+    <p class="tex-[8px] text-start md:text-[24px] lg:text-[30px] poppins-semibold md:poppins-bold" style="color:{{section.settings.heading_color}};"> {{ section.settings.heading }} </p>
+
+</div>
+        <!-- Toggle -->
+        <div class="flex flex-row justify-center items-center gap-3 h-full"> 
+         <span class="p-2 md:p-5 hover:bg-amber-500 rounded-2xl  text-white font-bold ToggleLef bg-black " > {% render 'Left_icon' %} </span>
+        <span class="p-2 md:p-5 hover:bg-amber-500 rounded-2xl text-white font-bold ToggleRight bg-black " > {% render 'Right_icons' %} </span>
+       
+     
+        </div>
+
+
+    </div>
+
+    <!-- Cart section Area ------------------------------------------------------->
+
+ <div class="w-full   min-h-[90vh] flex flex-row justify-start items-start gap-5 swiper SelectToggleProduct">
+     <div class="swiper-wrapper"> 
+{% if section.blocks.size > 0  %}
+
+   {% for  block in section.blocks %}
+    {% assign product =all_products[block.settings.ChooseProduct] %}
+    
+
+ <div class="min-h-[90vh] w-full     rounded-xl border border-black/25 flex flex-col justify-center  items-center swiper-slide    " style="background-color:{{block.settings.CartBackground}};padding:8px;">
+
+    <!-- Product Title Area -->    
+
+ <div class="w-full min-h-[8vh]  flex flex-row  justify-start items-center "> 
+  <p class="text-[15px] md:text-md poppins-extrabold  w-[75%] h-[4.5vh] overflow-hidden"> <a href="{{ product.url }}">  {{ product.title }}</a> </p>
+  <!-- 25% Save Area -->
+
+     {% liquid
+  assign MainPrice = product.price
+  assign ComparePrice = product.compare_at_price
+
+  if ComparePrice and ComparePrice > MainPrice
+    assign Discount = ComparePrice | minus: MainPrice
+    assign DiscountPercent = Discount | times: 100 | divided_by: ComparePrice
+  endif
+%}
+
+{% if DiscountPercent %}
+
+
+  
+  <span class="h-full poppins-regular   rounded-2xl  w-[25%] text-[12px] md:text-xl  px-2 py-2 text-center text-white font-bold " style="background-color:{{block.settings.discountBg}};">
+      
+  {{ DiscountPercent | round }}% save
+
+  </span>
+
+  {% endif %}
+ </div>    
+<!-- Product Sub Title Area -->      
+<div class="min-h-[6vh] w-full flex justify-start items-center ">
+  {% if product.metafields.custom.short_title_for_product_cart %}
+<p class="" style="font-size:14px;"> {{ product.metafields.custom.short_title_for_product_cart }}  </p>
+  {% else %}
+    <p style="font-size:14px;"> Modern & classic Style E-Bike </p>
+    {% endif %}
+
+ </div>
+ <!--  Product Color Option -->
+ <div class=" min-h-[10vh] w-full  flex justify-start items-center">
+      {% for option in product.options_with_values %}
+              <div class="flex flex-col gap-2 mb-4">
+          
+                <div class="flex flex-wrap gap-2 w-full" data-option-index="{{ forloop.index0 }}">
+
+                  {% if option.name == "Color" %}
+
+                   
+
+
+                    <!-- Color Swatch Buttons -->
+                    {% for value in option.values %}
+                      {%- assign variant_image = '' -%}
+                      {%- assign variant_id = '' -%}
+                      {%- for variant in product.variants -%}
+                        {%- if variant.option1 == value or variant.option2 == value -%}
+                          {%- assign variant_image = variant.featured_image | image_url -%}
+                          {%- assign variant_id = variant.id -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+
+                      <button
+                        type="button"
+                        class="option-button h-8 w-8 rounded-full border-2 border-slate-400 hover:scale-110 transition-all"
+                        data-value="{{ value }}"
+                        data-variant-id="{{ variant_id }}"
+                        data-variant-image="{{ variant_image }}"
+                        style="background-color: {{ value }};"
+                      ></button>
+                    {% endfor %}
+
+                  {% endif %}
+
+                </div>
+              </div>
+            {% endfor %}
+</div>
+
+ <!-- Product Image -->
+ <div class="w-full min-h-[40vh]">
+    <img src="{{ product.featured_image | image_url }}" alt="{{ product.title }}" class="h-full w-full object-cover MainProductImage_Cart_Special">
+
+</div>
+<!-- Product Price and Button -->
+<div class="min-h-[8vh] w-full  flex flex-row justify-between items-center ">
+<!-- Product price -->
+  <div class="flex flex-row justify-start items-center gap-1 ">
+ <p  class="poppins-bold text-[13px] md:text-[16px]"> {{ product.price | money_with_currency }} </p>   
+ <del> {{ product.compare_at_price  | money_with_currency}} </del>
+  
+  
+  </div>
+  <!-- Product Button -->
+<a href="{{ product.url }}"> <button class="px-2 md:px-4 py-1 rounded-3xl text-[12px] md:text-md bg-amber-500 text-black hover:bg-black hover:text-white"> Buy Now  </button> </a>
+</div>
+<!-- Product Information -->
+
+  
+
+<div class="w-full min-h-[10vh]  flex justify-between items-center gap-5 ">
+  {% assign  AdditionalInformation = product.metafields.custom.cart_additional_information.value %}
+
+{%if AdditionalInformation.speed %}
+ <div class=" h-full w-full flex flex-col justify-start items-center ">
+    <p class="text-[12px] text-black font-bold"> {{ block.settings.speed }} </p>
+    <p class="text-[14px]"> {{AdditionalInformation.speed }}  </p>
+  
+  </div>
+
+{%endif %}
+
+
+ {% if AdditionalInformation.motor %}
+ <div class=" h-full w-full flex flex-col justify-start items-center ">
+    <p class="text-[12px] text-black font-bold" > {{ block.settings.motor }} </p>  
+    <p class="text-[14px]"> {{ AdditionalInformation.motor  }} </p>
+    
+    </div>
+
+    {%endif %}
+   
+
+    {%if AdditionalInformation.bettery %}
+
+ <div class=" h-full w-full flex flex-col justify-start items-center">
+      <p class="text-[12px] text-black font-bold"> {{ block.settings.battery }} </p>  
+      <p class="text-[14px]"> {{ AdditionalInformation.bettery  }} </p>
+      </div>
+
+    {%endif %}
+
+{%if  AdditionalInformation.gear%}
+
+  <div class=" h-full w-full flex flex-col justify-start items-center">
+          <p class="text-[12px] text-black font-bold"> {{ block.settings.gear }} </p>
+          <p class="text-[14px]"> {{AdditionalInformation.gear   }} </p>
+        </div>
+{%endif %}
+     
+      
+
+</div>
+
+
+     
+
+        </div>
+       
+
+    {% endfor %}
+
+
+    
+
+
+   
+   
+  {% else %}
+  <div class="w-full min-h-[80vh]   gridkResponsiveSSS gap-5 py-5">
+
+    <img src="{{ 'placeholder-images-product-5_large.png' |asset_url }}" alt="" class="h-full w-full border rounded-2xl ">
+    <img src="{{ 'placeholder-images-product-4_large.png' |asset_url  }}" alt="" class="h-full w-full border  rounded-2xl   ">
+    <img src="{{ 'placeholder-images-product-3_large.png' |asset_url }}" alt="" class="h-full w-full border  rounded-2xl   ">
+
+
+    </div>
+ 
+  {% endif %}
+</div>
+        </div>
+
+
+ 
+
+
+</div>
+
+
+
+
+{% schema %}
+
+{
+"name": "Special Product Toggle",
+"settings": [{
+"type": "color",
+"id": "section_Bg_Color",
+"label": "Section Bg Color",
+"default":"#ffffff"
+
+},{
+"type": "text",
+"id": "heading",
+"label": "Heading ",
+"default":"Choose Your Ride with Jasion"
+
+},
+{
+"type": "color",
+"id": "heading_color",
+"label": "Heading Color",
+"default":"#000000"
+
+},
+{
+
+"type": "color",
+"id": "toggle1",
+"label": "Toggle Bg 1",
+"default":"#000000"
+
+},
+{
+
+"type": "color",
+"id": "toggle2",
+"label": "Toggle Bg 2",
+"default":"#000000"
+
+}
+
+
+],
+"blocks": [
+{
+"type": "productss",
+ "name":"Product",
+ "settings": [
+    {
+    
+    "type":"product",
+    "id": "ChooseProduct",
+    "label": "Select Product"
+    
+    },
+    {
+    
+    "type": "color",
+    "id": "CartBackground",
+    "label": "Cart Bg",
+    "default":"#ffffff"
+    
+    },
+
+    {
+    "type": "color",
+    "id": "discountBg",
+    "label": "Discount Bg",
+    "default":"#ff981d"
+    
+    
+    },
+    {
+    "type": "text",
+    "id": "speed",
+    "label": "Speed",
+    "default":"Speed"
+    
+    },
+    {
+    "type": "text",
+    "id": "motor",
+    "label": "Motor",
+    "default":"Motor"
+    
+    },{
+    
+    "type": "text",
+    "id": "battery",
+    "label": "Battery",
+    "default":"Battery"
+    
+    },
+    {
+    "type": "text",
+    "id": "gear",
+    "label": "Gear",
+    "default":"Gear"
+    
+    
+    }
+ ]
+
+}
+
+],
+"presets": [
+  {
+  "name": "Product Toggle "
+  
+  }
+]
+
+
+
+
+}
+
+
+{% endschema %}
+
+
+
+<script>
+
+      const optionButtons = document.querySelectorAll('.option-button');
+  const mainImage = document.querySelector('.MainProductImage_Cart_Special');
+
+  optionButtons.forEach(button => {
+    button.addEventListener('click', () => {
+
+      const variantImage = button.getAttribute('data-variant-image');
+  
+   
+      if (variantImage) {
+        mainImage.src = variantImage;
+      }
+      console.log('varintImage:',variantImage)
+
+  
+    });
+  });
+
+
+</script>

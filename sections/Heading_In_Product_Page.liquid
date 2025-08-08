@@ -1,0 +1,60 @@
+
+
+
+
+
+
+
+{% assign  HeaingData  = product.metafields.custom.heading_in_product_page.value %}
+
+
+
+{% if HeaingData %}
+
+<div class="max-w-[100vw] mx-auto min-h-[60vh] flex flex-col gap-5 lg:gap-8  text-center justify-center items-center px-[4vw] py-4 md:py-8 lg:py-[5vh]" style="color:{{section.settings.headingInProdut}}; background-color:{{section.settings.headingInProdut_Bg}};">
+{% if HeaingData.heading %}  <p class="text-[16px] md:text-[22px] poppins-semibold"> {{ HeaingData.heading }} </p> {%endif %}
+
+ {% if HeaingData.sub_heading %}  <p class="text-[25] md:text-[32px] poppins-bold">{{ HeaingData.sub_heading }} </p> {%endif %}
+
+  {% if HeaingData.paragraph %}  <p class=" text-[12px] md:text-[16px] poppins-regular"> {{ HeaingData.paragraph }} </p> {% endif %}
+
+</div>
+
+{% endif %}
+
+
+{%schema %}
+
+{
+"name": "Heading In product ",
+"settings": [{
+
+"type": "color",
+"id": "headingInProdut",
+"label": "Color Of Text",
+"default":"#000000"
+
+},
+
+
+{
+
+"type": "color",
+"id": "headingInProdut_Bg",
+"label": "Color Of Background",
+"default":"#ffffff"
+
+}
+
+
+
+
+],
+"presets": [{
+"name": "Heading IN produt "
+
+}]
+
+}
+
+{% endschema %}

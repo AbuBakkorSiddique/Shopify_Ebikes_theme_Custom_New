@@ -1,0 +1,100 @@
+<div class="max-w-[100vw] mx-auto min-h-[80vh] gap-6 py-3 md:py-5 px-[3vw]   my-3 md:my-8 flex flex-col justify-center items-center">
+
+
+    <!---- Heading ----->
+<div class="w-full  min-h-[12vh] md:min-h-[20vh]  flex flex-row justify-between items-center  ">
+<p  class="poppins-semibold text-[16px] md:text-[22px] lg:text-[30px]"> {{section.settings.heading }} </p>
+<div class="flex flex-row gap-3 ">
+    <span class="p-2 md:p-5 bg-amber-400 hover:bg-black hover:text-white CollectionLeft">  {%render 'Arrow_left' %}</span>
+    <span class="p-2  md:p-5 bg-amber-400 hover:bg-black hover:text-white CollectionRight"> {%render 'Arrow_Right' %}</span>
+
+</div>
+</div>
+
+<!---- Main Section ----->
+
+<div class="w-full min-h-[60vh]  swiper CollectionSection">
+    <div class="swiper-wrapper">
+
+
+   {% for block in section.blocks  %}
+
+    {%assign collection  = collections[block.settings.SelectCollection] %}
+
+<div class="swiper-slide w-full min-h-[60vh] relative  group rounded-2xl overflow-hidden ">
+    <div class="absolute inset-0 left-0 right-0  bg-cover bg-center bg-no-repeat group-hover:scale-105  transition-transform duration-300 ease-in-out  " style="{% if  collection.featured_image%}   background-image:url('{{ collection.featured_image | image_url }}'); {% else %} background-image:url('{{ 'placeholder-images-product-4_large.png' |asset_url }}'); {% endif %}">
+      <div class="relative h-full w-full  group   " style="display:flex;justify-content:center;align-items:end;padding:5px;">
+
+
+
+      
+  <a href="{{collection.url }}" class="    w-[80%] min-h-[8vh] mb-5 rounded-2xl bg-black/85 flex flex-ro justify-around items-center text-white group-hover:bg-amber-400/85 group-hover:text-black "> 
+  <p class="text-[19px] poppins-semibold"> {{ collection.title }} </p>
+ <span> {%render 'Arrow_Right' %} </span>
+  </a>
+
+
+       
+
+
+
+    </div>
+
+    </div>
+ 
+
+</div>
+    {% endfor %}
+
+
+
+    </div>
+
+
+</div>
+
+
+</div>
+
+
+{% schema %}
+{
+"name": "Collection Section ",
+ "settings": [
+{
+"type": "text",
+"id": "heading",
+"label": "Heading",
+"default":"Explore Our Ebikes"
+
+}
+
+],
+"blocks": [
+ {
+"type": "Collection_select",
+"name":"Collection Select",
+"settings": [
+{
+
+"type": "collection",
+"id": "SelectCollection",
+"label": "Select Collection"
+
+}
+
+]
+
+}
+]
+,
+
+ "presets": [{
+"name": "Collection Setion"
+
+}]
+
+
+}
+
+{% endschema %}

@@ -1,0 +1,16 @@
+
+
+
+{% assign  BanneInfor  = product.metafields.custom.productbanner_productpage.value %}
+
+{% if BanneInfor  %}
+<div class="max-w-[100vw] mx-auto min-h-[100vh]  bg-cover bg-center bg-no-repeat flex flex-col justify-center  items-center gap-5 " style="object-fit:cover;{% if BanneInfor.banner_image %} background-image:url('{{BanneInfor.banner_image | image_url }}') {% else %} background-image:url('{{"PlaceHolderImage.png"| asset_url }}') {% endif %}">
+
+  {% if BanneInfor.title  %}  <h3 class="text-[16px] poppins-semibold"> {{ BanneInfor.title  }} </h3>  {%endif %}
+   {% if BanneInfor.paragraph %} <p class="text-[18px] poppins-semibold"> {{ BanneInfor.paragraph }} </p>  {%endif %} 
+
+</div>
+
+ {% endif %}   
+
+

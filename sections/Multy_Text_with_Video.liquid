@@ -1,0 +1,88 @@
+{% assign MultyTextWithValue = product.metafields.custom.multy_text_with_video.value %}
+
+{% assign firstDivImage = MultyTextWithValue.firstdiv_image %}
+{% assign firstDivVideo = MultyTextWithValue.first_div_video %}
+{% assign firstDivTitle = MultyTextWithValue.first_div_title %}
+{% assign firstDivSubTitle= MultyTextWithValue.first_div_sub_title %}
+{% assign firstDivMutyText = MultyTextWithValue.first_div_multy_text %}
+ 
+{% assign SecondDivImage = MultyTextWithValue.second_div_image %}
+{% assign SecondDivVideo = MultyTextWithValue.second_div_video %}
+{% assign SecondDivTitle = MultyTextWithValue.second_div_title %}
+{% assign SecondDivSubTitle = MultyTextWithValue.second_div_sub_title %}
+{%assign  SecondDivMultyText = MultyTextWithValue.second_div_multy_text %}
+
+
+<div class="max-w-[100vw] mx-auto    h-auto py-10  px-[3vw] lg:px-[5vw] flex justify-center items-center" style="color:black;">
+
+
+    <!-- SUb Div -->
+<div class="w-full h-auto flex flex-col justify-center items-center  gap-8    ">
+
+<!-- FIrst Div -->
+
+{%if firstDivImage or firstDivVideo  %}
+
+<div class=" w-full min-h-[60vh] gridkResponsive gap-5 ">
+  <!-- Image Div -->
+<div class="h-full w-full rounded-2xl shadow-md "> 
+
+{% if firstDivImage %}
+<img src="{{ firstDivImage.value | image_url }}"  alt="" class="h-full w-full aspect-video object-cover rounded-2xl">
+{% else %}
+
+    {{ firstDivVideo.value | video_tag: autoplay:true, loop:true, class:'w-full h-full object-cover aspect-video rounded-2xl' }}
+    {%endif %}
+
+</div>    
+<!-- Text Div -->
+<div class="h-full w-full  flex flex-col gap-2 md:gap-5 justify-center items-center text-center "> 
+ <p class=" text-[16px] md:text-[22px] poppins-bold"> {{ firstDivTitle }} </p>  
+ <p class=" text-[20px]  lg:text-[32px] poppins-bold"> {{ firstDivSubTitle }}</p> 
+ <p class="text-[12px] md:text-[16px] poppins-regular">{{ firstDivMutyText  }} </p>
+
+</div>    
+
+</div>
+{%endif %}
+
+
+<!---- First Div Finish ----------------->
+
+
+
+{%if SecondDivImage or  SecondDivVideo %}
+
+<!-- Second Div -->
+<div class="gridkResponsive gap-5  w-full min-h-[60vh] ">
+    <!-- Text -->
+   <div class="h-full w-full  flex flex-col gap-2 md:gap-5 justify-center items-center text-center mt-5 md:mt-0 "> 
+ <p class=" text-[16px] md:text-[22px] poppins-bold"> {{ SecondDivTitle }} </p>  
+ <p class="text-[20px] md:text-[32px] poppins-bold"> {{ SecondDivSubTitle }}</p> 
+<p class="text-[12px] md:text-[16px] poppins-regular">{{ SecondDivMultyText  }} </p>
+
+</div>    
+    <!-- Image -->   
+    <div class="h-full w-full shadow-md  rounded-2xl ">
+        {% if SecondDivImage %}
+<img src="{{ SecondDivImage.value | image_url }}"  alt="" class="h-full w-full aspect-video object-cover rounded-2xl">
+{% else %}
+
+    {{ SecondDivVideo.value | video_tag: autoplay:true, loop:true, class:'w-full h-full object-cover aspect-video rounded-2xl' }}
+    {%endif %}
+    
+    
+    </div>    
+</div>
+{% endif %}
+
+
+
+
+
+<!--- Second DIv Finish -------------------->
+</div>
+<!--- Sub Div Finish -->
+
+
+</div>

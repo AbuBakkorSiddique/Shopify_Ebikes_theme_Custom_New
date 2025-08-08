@@ -1,0 +1,657 @@
+<style>
+  .shopify-payment-button__button--paypal {
+    background: #ffc439;
+    color: #111;
+    font-weight: bold;
+  }
+
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* Firefox */
+  input[type='number'] {
+    -moz-appearance: textfield;
+    width: 30px;
+    text-align: center;
+    outline: none;
+  }
+
+  .option-button.active {
+    border-color: blue;
+    padding: 1px;
+  }
+
+
+button[type="submit"][name="add"] {
+font-size:18px;
+}
+
+
+
+
+
+</style>
+
+<div class="max-w-[100vw] mx-auto px-[2vw] lg:px-[4vw] h-auto  py-[10vh] ">
+  <div class="w-full min-h-[80vh]  gridkResponsive ">
+    <!-- - Image Data -->
+
+    <div class="w-full min-h-[80vh]  flex flex-col justify-start items-center gap-5">
+      <!-- Feature Image -->
+      <div class="max-h-[60vh] w-full    md:col-span-4 relative group overflow-hidden rounded-2xl">
+        <img
+          src="{{ product.featured_image | image_url }}"
+          alt="{{ product.title }}"
+          id="main-product-image"
+          class="h-full  w-full object-contain MyFeatureImage group-hover:scale-110 transition-all transition-transform ease-in-out duration-500 rounded-2xl"
+        >
+      </div>
+      <!-- Child Image For Mobile -->
+      <div class="w-full max-h-[12vh] flex flex-row justify-center items-center overflow-hidden  MobileThums swiper my-5">
+        <div class="swiper-wrapper">
+          {% for img in product.images %}
+            <div class="swiper-slide min-h-[10vh] w-full p-2 " style="padding:5px; ">
+              <img
+                src="{{ img.src |image_url }}"
+                alt="{{ img.alt }}"
+                class="h-full w-full  object-contain MyChildImages"
+              >
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      <!-- -- Cart Additional Information - -->
+      {% comment %}
+        <div class="w-full min-h-[40vh]  AdditationlInfo ">
+
+        <div class="h-full w-full border "> </div>
+        <div class="h-full w-full border "> </div>
+        <div class="h-full w-full border "> </div>
+        <div class="h-full w-full border "> </div>
+        <div class="h-full w-full border "> </div>
+        <div class="h-full w-full border "> </div>
+
+           </div>
+      {% endcomment %}
+    </div>
+
+    <!-- Product Inforation --------------------------------- -->
+    <div class="w-full min-h-[80vh] px-5 lg:px-10 py-5 flex flex-col justify-start items-start gap-5">
+      <p
+        class=" poppins-semibold dataProductTitle  text-[16px] md:text-[18px] lg:text-[26px]"
+        id="product-price"
+        data-ProductTitle="{{ product.title }}"
+      >
+        {{ product.title }}
+      </p>
+      <div class="flex flex-row ">
+        <span
+          class=" text-[26px] poppins-bold ProductPriceDataSet"
+          data-ProductPrice="{{ product.price | money_with_currency }}"
+        >
+          {{- product.price | money_with_currency }}
+        </span>
+        <del> {{ product.compare_at_price | money_with_currency }} </del>
+      </div>
+      <span class="w-full h-0.5 bg-gray-300"> </span>
+
+      <!-- ------- Product Form -------------- -->
+      <!-- Product Options Area -->
+      {% form 'product', product, id: 'add-to-cart-form', class: 'w-full', name: 'id' %}
+        <!-- Hidden input to hold selected variant -->
+        <input
+          type="hidden"
+          name="id"
+          id="variant-id"
+          value="{{ product.variants.first.id }}"
+          data-MainProductVarintId="{{ product.variants.first.id }}"
+          class="MainProductVarintId"
+        >
+
+        <!-- Product Options -->
+        <div id="product-options" class="w-full">
+          {% unless product.has_only_default_variant %}
+          
+
+{% for option in product.options_with_values %}
+              <div class="flex flex-col gap-2 mb-4">
+                <p class=" poppins-semibold  text-[22px]" style="">{{ option.name }}</p>
+                <div class="flex flex-wrap gap-2 w-full" data-option-index="{{ forloop.index0 }}">
+
+                  {% if option.name == "Style" %}
+
+                    <!-- Size Buttons -->
+                    {% for value in option.values %}
+                      {%- assign variant_id = '' -%}
+                      {%- for variant in product.variants -%}
+                        {%- if variant.option1 == value or variant.option2 == value -%}
+                          {%- assign variant_id = variant.id -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+
+                      <button
+                        type="button"
+                        class="option-button border border-slate-400 px-4 py-2 hover:bg-slate-200 transition"
+                        data-value="{{ value }}"
+                        data-variant-id="{{ variant_id }}"
+                      >
+                        {{ value }}
+                      </button>
+                    {% endfor %}
+
+                  {% elsif option.name == "Color" %}
+
+                    <!-- Color Swatch Buttons -->
+                    {% for value in option.values %}
+                      {%- assign variant_image = '' -%}
+                      {%- assign variant_id = '' -%}
+                      {%- for variant in product.variants -%}
+                        {%- if variant.option1 == value or variant.option2 == value -%}
+                          {%- assign variant_image = variant.featured_image | image_url -%}
+                          {%- assign variant_id = variant.id -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+
+                      <button
+                        type="button"
+                        class="option-button h-8 w-8 rounded-full border-2 border-slate-400 hover:scale-110 transition-all"
+                        data-value="{{ value }}"
+                        data-variant-id="{{ variant_id }}"
+                        data-variant-image="{{ variant_image }}"
+                        style="background-color: {{ value }};"
+                      ></button>
+                    {% endfor %}
+
+
+                    <!------ Size ----->
+                  {% elsif option.name == "Size" or option.name == "size" %}
+
+
+                           <!-- Size Buttons -->
+                    {% for value in option.values %}
+                      {%- assign variant_id = '' -%}
+                      {%- for variant in product.variants -%}
+                        {%- if variant.option1 == value or variant.option2 == value -%}
+                          {%- assign variant_id = variant.id -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+
+                      <button
+                        type="button"
+                        class="option-button border border-slate-400 px-4 py-2 hover:bg-slate-200 transition"
+                        data-value="{{ value }}"
+                        data-variant-id="{{ variant_id }}"
+                      >
+                        {{ value }}
+                      </button>
+                    {% endfor %}
+
+
+                      {% elsif option.name == "Battery" or option.name == "battery" %}
+
+
+                           <!-- Battery -->
+                    {% for value in option.values %}
+                      {%- assign variant_id = '' -%}
+                      {%- for variant in product.variants -%}
+                        {%- if variant.option1 == value or variant.option2 == value -%}
+                          {%- assign variant_id = variant.id -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+
+                      <button
+                        type="button"
+                        class="option-button border border-slate-400 px-4 py-2 hover:bg-slate-200 transition"
+                        data-value="{{ value }}"
+                        data-variant-id="{{ variant_id }}"
+                      >
+                        {{ value }}
+                      </button>
+                    {% endfor %}
+
+                  {% endif %}
+
+                </div>
+              </div>
+            {% endfor %}
+
+
+
+          {% endunless %}
+        </div>
+
+        <!-- Demo Text -------------- -->
+        <!-- --- Add Accosoriest ------- -->
+{%if collections.accessories.products.size>0 %}
+
+  {% assign SelecttedCOllection = collections.accessories %}
+
+
+  
+
+        <div class="w-full min-h-[40vh] border rounded-2xl my-6 flex flex-col p-5 gap-5 overflow-hidden">
+          <p class=" text-[16px] poppins-semibold">Accessories</p>
+          <div class="w-full h-full   flex flex-col  gap-5">
+          
+            {% for Select_product in SelecttedCOllection.products %}
+              <!-- ---- Product --- -->
+              <div
+                class="w-full h-full flex flex-row justify-start items-start gap-5 AccsoriesButton "
+                data-accosoriesData="{{Select_product.variants.first.id }}"
+              >
+                <!-- - Image - -->
+                <img
+                  src="{{ Select_product.featured_image | image_url }}"
+                  alt="{{ Select_product.title }}"
+                  class="h-[8vh] w-[8vw] object-contain"
+                >
+                <div class="w-full h-full flex flex-row justify-between items-start">
+                  <!-- Product Infor -->
+                  <div class="overflow-hidden h-full w-full">
+                    <p>{{ Select_product.title | truncate: 30 }}</p>
+                  </div>
+
+                  <div class=" w-[5vw] h-full     "></div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+{%endif %}
+
+
+        <!-- - Free Shiping Text , 1 Year Warenty --------------- -->
+
+        <div class="w-full min-h-[8vh]  flex flex-row justify-between items-center">
+          <div class="w-full h-full  flex flex-col  lg:flex-row gap-3 justify-center  md:justify-start items-center text-center ">
+            <img src="{{ 'dba4f26b71de541ce9ca07d477f67233.png'|asset_url }}" alt="" class="">
+            <p class="text-[14px] poppins-regular">{{ section.settings.freeshipping }}</p>
+          </div>
+          <div class="w-full h-full  flex flex-col lg:flex-row gap-3 justify-center  md:justify-start  items-center text-center">
+            <img src="{{ '4bddfd799d2f8701386aa3f0db510a4c.png' | asset_url }}" alt="" class="">
+            <p class="text-[14px] poppins-regular">{{ section.settings.warenty }}</p>
+          </div>
+          <div class="w-full h-full  flex flex-col  lg:flex-row gap-3  justify-center md:justify-start items-center text-center">
+            <img src="{{ '62b346479761e66abbf8c135abb2c594.png' |asset_url }}" alt="" class="">
+            <p class="text-[14px] poppins-regular">{{ section.settings.retun }}</p>
+          </div>
+        </div>
+
+        <!-- -- Add Excocories Finish --- -->
+
+        <!-- Demo Text ------------------ -->
+
+        <!-- Buy Now / PayPal / Shop Pay -->
+        <div class="w-full my-6">
+          {% if product.available %}
+            <button
+              type="submit"
+              name="add"
+              class="w-full bg-[#F3B774] text-white text-lg py-3 rounded-md mb-4"
+            >
+              Add to Cart
+            </button>
+
+            <!-- Dynamic Checkout Button (PayPal, Shop Pay etc.) -->
+            <div id="paypal-button-container" class="Z-40"></div>
+
+            <div class="shopify-payment-button" data-shopify="payment-button">
+              {{ form | payment_button }}
+            </div>
+          {% else %}
+            <button
+              type="button"
+              disabled
+              class="w-full bg-gray-400 text-white text-lg py-3 rounded-md mb-4 "
+            >
+              Sold Out
+            </button>
+          {% endif %}
+        </div>
+      {% endform %}
+
+      <!-- --------- Product Form Finish ------------ -->
+
+      <!-- ---- Product Geometry and Specification  Area ---- -->
+      <div class="w-full h-auto flex flex-col justify-center  items-start poppins-semibold  ">
+        {% assign GeometrySpecificationData = product.metafields.custom.product_geometry_specifications.value %}
+
+        <div
+          class="w-full  border-t border-slate-300  min-h-[8vh] flex flex-row justify-between items-center ToggleDetailsButton"
+          data-details="{{ product.description |escape   }}"
+          data-d-title="{{section.settings.description }}"
+        >
+          <p class="text-[16px]">{{ section.settings.description }}</p>
+          <span> {% render 'PlusIcons' %} </span>
+        </div>
+        <div
+          class="w-full  border-t border-slate-300  min-h-[8vh] flex flex-row justify-between items-center ToggleDetailsButton"
+          data-details="{{ GeometrySpecificationData.geometry | metafield_tag |escape }}"
+          data-d-title="{{section.settings.geometry }}"
+        >
+          <p class="text-[16px]">{{ section.settings.geometry }}</p>
+          <span> {% render 'PlusIcons' %} </span>
+        </div>
+        <div
+          class="w-full  border-t border-slate-300  min-h-[8vh] flex flex-row justify-between items-center ToggleDetailsButton"
+          data-details="{{ GeometrySpecificationData.specifications  | metafield_tag |escape  }}"
+          data-d-title="{{section.settings.specifications }}"
+        >
+          <p class="text-[16px]">{{ section.settings.specifications }}</p>
+          <span> {% render 'PlusIcons' %} </span>
+        </div>
+        <div
+          class="w-full  border-t border-b border-slate-300  min-h-[8vh] flex flex-row justify-between items-center ToggleDetailsButton"
+          data-details="{{ GeometrySpecificationData.what_s_in_the_box | metafield_tag |escape   }}"
+          data-d-title="{{ section.settings.whats }}"
+        >
+          <p class="text-[16px]">{{ section.settings.whats }}</p>
+          <span> {% render 'PlusIcons' %} </span>
+        </div>
+      </div>
+
+      <!-- Geometry and Specification Fixed Area -->
+      <div
+        class=" hidden z-90 inset-0 left-0 right-0 flex  flex-col justify-center items-end bg-black/30 GeometrySpecificationFixedDiv   "
+        style=" z-index: 9999;color:black;"
+      >
+        <div class="h-full w-full md:w-[90%] lg:w-[50%] rounded-l-2xl  bg-white flex flex-col justify-start items-start gap-5">
+          <!-- Geometry and Specificationn Div -->
+          <div class="w-full min-h-[18vh] border-b px-4 border-slate-200 flex flex-row justify-between items-center">
+            <p class="GeometrySpecificationTItle poppins-bold">Geometry</p>
+            <span class="GeometrySpecificationCLose"> {% render 'Close_Icons' %} </span>
+          </div>
+          <div class="w-full h-full MainSHoingDiv p-5 overflow-auto "></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product Page Setting",
+  "settings": [
+    {
+      "type": "text",
+      "id": "freeshipping",
+      "label": "Free Shipping",
+      "default": "Free Shipping"
+    },
+    {
+      "type": "text",
+      "id": "warenty",
+      "label": "Warenty",
+      "default": "1 Year Warranty"
+    },
+    {
+      "type": "text",
+      "id": "retun",
+      "label": "Return",
+      "default": "14-Day Return"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Description"
+    },
+    {
+      "type": "text",
+      "id": "geometry",
+      "label": "Geometry",
+      "default": "Geometry"
+    },
+    {
+      "type": "text",
+      "id": "specifications",
+      "label": "Specifications",
+      "default": "Specifications"
+    },
+    {
+      "type": "text",
+      "id": "whats",
+      "label": "What's in the box?",
+      "default": "What's in the box?"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Product Page Setting"
+    }
+  ]
+}
+{% endschema %}
+
+<script
+  src="https://www.paypal.com/sdk/js?client-id=AYGJ31211jqIupAWG-GbSH8rD9_oR_jfWazwVsOEtalGcMlv5lNLSvcmvkT60ra8DHSun1SsCjW-2ycd&currency=GBP"
+></script>
+
+<script type="application/json" id="AllVariantsJson">
+  {{ product.variants | json }}
+</script>
+
+<script>
+
+let MainVarintId_Store =null;
+console.log('Initial MainVarintId_Store:', MainVarintId_Store);
+
+let AccososoriesId_Store = [];
+console.log('Initial AccososoriesId_Store:', AccososoriesId_Store);
+
+// Main product variant select-----------------------------
+ // 👉 Liquid data কে JS এ পাস করছি
+  window.productOptions = {{ product.options | json }};
+  window.productVariants = {{ product.variants | json }};
+
+  // 👉 Core Elements ধরছি
+  const optionButtons = document.querySelectorAll('.option-button');
+  const mainImage = document.querySelector('.MyFeatureImage');
+  const variantInput = document.getElementById('variant-id');
+  const priceElement = document.getElementById('product-price');
+  // 👉 Selected Options কে ট্র্যাক করার Array
+  const selectedOptions = [];
+
+  // 👉 Loop করে প্রতিটা Button এ Click Event লাগাচ্ছি
+  optionButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      // Attribute থেকে data ধরছি
+      const variantImage = button.getAttribute('data-variant-image');
+      const optionValue = button.dataset.value;
+      const optionIndex = parseInt(button.parentElement.dataset.optionIndex);
+
+      // 👉 Selected option update
+      selectedOptions[optionIndex] = optionValue;
+
+      // 👉 Matching variant খুঁজছি
+      const matchingVariant = window.productVariants.find(variant =>
+        selectedOptions.every((opt, i) => variant.options[i] === opt)
+      );
+
+      // 👉 Hidden input update
+      if (matchingVariant) {
+        variantInput.value = matchingVariant.id;
+        MainVarintId_Store=matchingVariant.id;
+
+        console.log('main id ta nilam bro :',MainVarintId_Store);
+         // 👉 Price update
+  const formattedPrice = (matchingVariant.price / 100).toFixed(2);
+
+
+      } else {
+        variantInput.value = '';
+      }
+
+      // 👉 Image change (যদি থাকে)
+      if (variantImage) {
+        mainImage.src = variantImage;
+      }
+
+      // 👉 Active class toggle
+      const siblings = button.parentElement.querySelectorAll('.option-button');
+      siblings.forEach(sibling => sibling.classList.remove('active'));
+      button.classList.add('active');
+    });
+  });
+
+
+
+
+// Accessories product variant select ----------------------------------
+const AccsoriesButton = document.querySelectorAll('.AccsoriesButton');
+
+AccsoriesButton.forEach((button, index) => {
+  console.log(`Accessory button [${index}]:`, button);
+
+  button.addEventListener('click', () => {
+    const accosoriesId = button.getAttribute('data-accosoriesData');
+    console.log('Clicked accessory variant ID:', accosoriesId);
+
+    const isSelected = AccososoriesId_Store.includes(accosoriesId);
+    console.log('Is selected already:', isSelected);
+
+    if (isSelected) {
+      // Remove from array
+      AccososoriesId_Store = AccososoriesId_Store.filter(id => id !== accosoriesId);
+      button.classList.remove('border', 'rounded-2px', 'p-2');
+    } else {
+      // Add to array
+      AccososoriesId_Store.push(accosoriesId);
+      button.classList.add('border', 'rounded-2px', 'p-2');
+    }
+
+    console.log('Updated AccososoriesId_Store:', AccososoriesId_Store);
+  });
+});
+
+// Add to cart--------------------------------
+document.getElementById('add-to-cart-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const variantId = MainVarintId_Store || default_MainProduct_Id.value;
+  console.log('Final selected variant ID (main product):', variantId);
+  console.log('Selected accessories:', AccososoriesId_Store);
+
+  if (!variantId) {
+    alert('Please select a product option.');
+    return;
+  }
+
+  const items = [{ id: variantId, quantity: 1 }];
+  console.log('Initial items array with main product:', items);
+
+  // Add all selected accessories
+  AccososoriesId_Store.forEach((id, index) => {
+    items.push({ id: id, quantity: 1 });
+    console.log(`Accessory [${index}] added to items:`, id);
+  });
+
+  console.log('Final items to send in fetch:', items);
+
+  fetch('/cart/add.js', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ items }),
+  })
+    .then((res) => res.json())
+    .then((data) => {
+      console.log('Cart updated:', data);
+     window.location.href = '/cart'; 
+    })
+    .catch((err) => {
+      console.error('Error adding to cart:', err);
+      alert('Something went wrong.');
+    });
+});
+
+
+
+
+
+  // payapl setup-------------- -------------------------
+
+  const dataProductTitle = document.querySelector('.dataProductTitle');
+  const dataProductTitleData = dataProductTitle.getAttribute('data-ProductTitle');
+  const ProductPriceDataSet = document.querySelector('.ProductPriceDataSet');
+  const ProductPriceDataSetData = ProductPriceDataSet.getAttribute('data-ProductPrice');
+
+  console.log(ProductPriceDataSetData);
+  const cleanPrice = ProductPriceDataSetData.replace(/[^0-9.]/g, '');
+  console.log(cleanPrice);
+  paypal
+    .Buttons({
+      createOrder: function (data, actions) {
+        return actions.order.create({
+          purchase_units: [
+            {
+              amount: {
+                value: cleanPrice,
+              },
+              description: dataProductTitleData.value,
+            },
+          ],
+        });
+      },
+      onApprove: function (data, actions) {
+        return actions.order.capture().then(function (details) {
+          alert('✅ Payment completed by ' + details.payer.name.given_name);
+          console.log('Transaction completed:', details);
+        });
+      },
+    })
+    .render('#paypal-button-container'); 
+
+  // Product Toggle after Data  Description , Geometry , Specification  -----
+  const ToggleDetailsButton = document.querySelectorAll('.ToggleDetailsButton');
+  const GeometrySpecificationTItle = document.querySelector('.GeometrySpecificationTItle');
+  const GeometrySpecificationFixedDiv = document.querySelector('.GeometrySpecificationFixedDiv');
+  const GeometrySpecificationCLose = document.querySelector('.GeometrySpecificationCLose');
+  const MainSHoingDiv = document.querySelector('.MainSHoingDiv');
+
+  ToggleDetailsButton.forEach((singleButton) => {
+    singleButton.addEventListener('click', (e) => {
+      e.preventDefault();
+
+      const MainData = singleButton.getAttribute('data-details');
+      const MainTItleData = singleButton.getAttribute('data-d-title');
+
+      MainSHoingDiv.innerHTML = MainData;
+      GeometrySpecificationTItle.textContent = MainTItleData;
+
+      GeometrySpecificationFixedDiv.classList.remove('hidden');
+      GeometrySpecificationFixedDiv.classList.add('fixed');
+    });
+  });
+
+  GeometrySpecificationCLose.addEventListener('click', () => {
+    GeometrySpecificationFixedDiv.classList.remove('fixed');
+    GeometrySpecificationFixedDiv.classList.add('hidden');
+  });
+
+//Image Change 
+
+const MyChildImages=document.querySelectorAll('.MyChildImages');
+const MyFeatureImage=document.querySelector('.MyFeatureImage')
+MyChildImages.forEach((button)=>{
+
+button.addEventListener('click',()=>{
+MyFeatureImage.src=button.src
+
+MyChildImages.forEach(btn=>{
+
+btn.classList.remove('border')
+})
+
+button.classList.add('border')
+})
+
+})
+
+
+
+</script>

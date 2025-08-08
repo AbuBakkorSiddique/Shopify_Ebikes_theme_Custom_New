@@ -1,0 +1,28 @@
+{% assign  NormalBanner  = product.metafields.custom.normal_banner_in_product_page.value %}
+
+
+
+{%if NormalBanner %}
+
+<div class=" max-w-[100vw] mx-auto h-auto py-4 md:py-20 px-[3vw] lg:px-[5vw] flex justify-center items-center">
+
+    <div class="w-full min-h-[40vh]  relative rounded-2xl ">
+
+        <!-- Image DIv -->
+<div class="absolute inset-0 w-full h-full rounded-2xl left-0 right-0 bg-cover bg-center bg-no-repeat " style="background-image:url('{{NormalBanner.background_image.value | image_url}}'); color:black;">
+<div class=" relative w-full h-full flex justify-center items-center text-center">
+
+ <p class="text-[22px] poppins-bold"> {{NormalBanner.heading.value }} </p>
+    </div>
+
+</div>
+
+
+    </div>
+
+</div>
+
+
+
+{%endif %}
+

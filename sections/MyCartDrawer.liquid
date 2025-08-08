@@ -1,0 +1,87 @@
+
+
+
+<div class=" inset-0 left-0 right-0    bg-black/20 overflow-hidden  hidden flex items-center justify-end  MyCartDrawer" style="z-index:9999;">
+<div class="h-screen w-full lg:w-[40%] bg-white right-0  rounded-2xl flex flex-col justify-between items-start  p-5">
+
+<!-- Header Section -->
+<div class="w-full min-h-[10vh] flex flex-row justify-between items-center border-b border-slate-200 ">
+<div class="flex flex-row gap-2">  
+        <p class="text-[20px] poppins-bold text-black"> Cart   </p>
+         <span class="bg-black h-10 w-10 p-5 flex justify-center items-center  border rounded-full   poppins-bold  text-white "> {{ cart.item_count }} </span>
+
+</div>
+    <span class="closeCartDrawer"> {% render 'Close_Icons' %} </span>
+</div>
+
+
+
+<!-- Product Information -->
+
+
+{% if cart.item_count >0   %}
+
+<div class="w-full h-[60vh] overflow-auto flex flex-col gap-3 my-3">
+
+      {% for  item in cart.items %}
+<div class="w-full min-h-[25vh]  CartDrawerDiv  ">
+  <!--- Main Cart Inforamation --->
+  <div class="w-full h-full  col-span-2 flex flex-row gap-5 " style="color:black;">
+    <!-- cart Image -->
+    <img src="{{ item.image | image_url }}" alt="item.title" class="h-full w-[35%] rounded-2xl">
+  
+   <div class="flex flex-col">
+ <p class="poppins-semibold"> {{item.title | truncate:25 }}</p>
+    {% if item.variant %} <p class="poppins-regular text-[12px]"> {{item.variant }} </p> {% endif %}
+    <p class="poppins-regular"> {{item.final_line_price | money_with_currency }} </p>
+    </div>
+  
+  </div>
+  <!--- Main Cart Data -->
+    <div class="w-full h-full  col-span-1 flex flex-col justify-start items-center ">
+      <input  name="quantity" value="{{ item.quantity }}" class='w-[5vw]'>
+      <a href="{{item.url_to_remove }}" class=""> Remove </a>
+    </div>
+      
+      
+</div>
+{% endfor %}
+
+
+</div>
+{% else %}
+<!-- IF there has no cart -->
+<div class="w-full min-h-[20vh] flex justify-center items-center">
+<p class="text-[20px] poppins-semibold"> Your Cart Is Empty </p>
+</div>
+
+    {% endif %}
+
+
+    <!----Combo -->
+<div class="w-full h-auto">
+<!---- Final price area --->
+
+<div class="w-full min-h-[12vh] flex flex-row justify-between items-center  gap-5 ">
+<p class="h-full w-[60%] text-[16px] poppins-regular "> Taxes and shipping calculated at checkout </p>
+<div class="flex flex-col justify-start items-start h-full  ">
+<p class="text-[16px] poppins-regular">Subtotal : </p>
+<span class="poppins-semibold"> {{ cart.items_subtotal_price|money_with_currency }} </span>
+  </div>
+</div>
+
+<!--- Cart Page / checkout page -->
+
+<div class="w-full min-h-[12vh] flex flex-row justify-between items-center">
+
+<a href="/checkout" class="bg-black poppins-regular text-white px-8 py-3 rounded-2xl hover:bg-amber-400 hover:text-black"> Check Out </a>
+
+<a href="/cart" class="bg-black poppins-regular text-white px-8 py-3 rounded-2xl hover:bg-amber-400 hover:text-black"> View Cart </a>
+  </div>
+
+  </div>
+
+
+</div>
+
+</div>

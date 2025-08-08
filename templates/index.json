@@ -1,20 +1,51 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
+
 {
+  "name":"Home Page",
   "sections": {
-    "main": {
-      "type": "hello-world",
-      "settings": {}
-    }
+   "HeroSection":{
+    "type":"HeroSection"
+   },
+   "CountDown":{
+    "type":"CountDown"
+   }
+   ,
+   "Choose_Product_Toggle":{
+    "type":"Choose_Product_Toggle"
+   },
+   "SimpleBanner_HomePage":{
+"type":"SimpleBanner_HomePage"
+
+   },
+   "Explore_Collection":{
+    "type":"Explore_Collection"
+   },
+   "VideoSection":{
+    "type":"VideoSection"
+   },
+   "Special_Product_Toggle":{
+    "type":"Special_Product_Toggle"
+   }
+   ,
+   "Blog_HomePage":{
+    "type":"Blog_HomePage"
+   },
+   "BannerSection":{
+    "type":"BannerSection"
+   },
+   "Shipping_LastSection":{
+    "type":"Shipping_LastSection"
+   }
   },
   "order": [
-    "main"
+    "HeroSection",
+    "CountDown",
+    "Choose_Product_Toggle",
+    "SimpleBanner_HomePage",
+    "Explore_Collection",
+    "VideoSection",
+    "Special_Product_Toggle",
+    "Blog_HomePage",
+    "BannerSection",
+    "Shipping_LastSection"
   ]
 }

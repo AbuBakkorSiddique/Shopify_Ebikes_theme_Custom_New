@@ -1,0 +1,122 @@
+<style>
+.slideText{
+
+display:flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+
+}
+
+    </style>
+
+
+
+<div class="max-w-[100vw] mx-auto px-[3vw] lg:px-[5vw]  h-full  shadow swiper ShippingLastSection " style="padding-top:8px;padding-bottom:8px;color:black;">
+
+    <div class="swiper-wrapper">
+<!--- First Side ----->
+        <div class="swiper-slide  w-full min-h-[40vh] flex flex-col justify-center items-center  slideText shadow-md ">
+  <span > {% render 'CarIcons' %} </span>
+  <p class="text-[16px] poppins-bold"> {{ section.settings.titleOne }} </p>
+        <p class="text-[16px] poppins-regular " > {{ section.settings.paragraphOne }} </p>
+        </div>
+ <!--- Second Slide ----->
+   <div class="swiper-slide w-full min-h-[40vh]  flex flex-col justify-center items-center  slideText shadow-md">
+<span> {% render 'HeadPhone' %} </span>
+<p class="text-[16px] poppins-bold"> {{ section.settings.titleTwo }} </p>
+<p class="text-[16px] poppins-regular "> {{ section.settings.paragraphTwo }} </p>
+        </div>
+ <!--- Thirt Slide ----->
+        <div class="swiper-slide w-full min-h-[40vh]  flex flex-col justify-center items-center  slideText shadow-md">
+<span> {% render 'Tax' %} </span>
+<p class="text-[16px] poppins-bold"> {{ section.settings.titleThree }} </p>
+<p class="text-[16px] poppins-regular "> {{ section.settings.paragraphTHree }} </p>
+        </div>
+
+ <!-- Four Slide ---->
+         <div class="swiper-slide w-full min-h-[40vh]  flex flex-col justify-center items-center  slideText shadow-md">
+<span>  {% render 'SecureSertificate' %}</span>
+<p class="text-[16px] poppins-bold"> {{ section.settings.titleFour }} </p>
+<p class="text-[16px] poppins-regular "> {{ section.settings.paragraphFOur }}</p>
+        </div>
+
+    </div>
+    <div class="swiper-pagination"> </div>
+
+</div>
+
+
+{%schema %}
+{
+"name": "Shipping Section",
+"settings": [{
+
+"type": "text",
+"id": "titleOne",
+"label": "Title One ",
+"default":"Free Shipping"
+
+},{
+
+"type": "text",
+"id": "paragraphOne",
+"label": "Paragraph One",
+"default":"Delivery in 3-5 days"
+},
+{
+
+"type": "text",
+"id": "titleTwo",
+"label": "Title Two",
+"default":"Worriless After-Sale Service"
+
+},{
+
+"type": "text",
+"id": "paragraphTwo",
+"label": "Paragraph Two",
+"default":"Call +44 8081606857 (EN) for help"
+},
+{
+"type": "text",
+"id": "titleThree",
+"label": "Title Three",
+"default":"VAT Included"
+
+
+},{
+"type": "text",
+"id": "paragraphTHree",
+"label": "Paragraph Three",
+"default":"No need to pay extra tax"
+
+},
+{
+"type": "text",
+"id": "titleFour",
+"label": "Title Four ",
+"default":"CE-RoHS"
+
+},{
+
+"type": "text",
+"id": "paragraphFOur",
+"label": "Paragraph Four ",
+"default":"Security certificate"
+
+}
+
+
+
+
+],
+"presets": [{
+"name": "Shipping Last "
+
+}]
+
+
+}
+
+{%endschema %}

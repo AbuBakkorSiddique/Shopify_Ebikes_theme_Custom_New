@@ -1,0 +1,76 @@
+{%assign  FIveGridImageMain = product.metafields.custom.five_grid_bannger_image.value %}
+
+{% assign ImageOne = FIveGridImageMain.image_one %}
+{% assign ImageTwo = FIveGridImageMain.image_two %}
+{% assign ImageThree = FIveGridImageMain.image_three %}
+{% assign ImageFour = FIveGridImageMain.image_four %}
+{% assign ImageFive = FIveGridImageMain.image_five %}
+
+
+{% if ImageOne %}
+
+
+<div class="max-w-[100vw] mx-auto px-[3vw] lg:px-[5vw] flex justify-center items-center h-auto py-4 md:py-18" >
+
+
+    <!-- Sub DIv Section  Start ---->
+    <div class="w-full  min-h-[85vh] FiveGrid ">
+
+        <!-- Left SIde Div / image 1  -->
+<div class="h-full w-full col-span-1  rounded-2xl shadow-sm">
+    
+{%if ImageOne %}
+<img src="{{ ImageOne.value | image_url }}" alt="" class="h-full w-full object-cover rounded-2xl">
+{% endif %}
+
+
+
+</div>
+<!-- Middle Side Div -->
+<div class="h-full w-full  col-span-2 rounded-2xl FiveGridRow">
+    <!--- Image 2 -->
+<div class="h-full w-full  rounded-2xl shadow-sm"> 
+{%if ImageTwo %}
+<img src="{{ ImageTwo.value | image_url }}" alt="" class="h-full w-full object-cover rounded-2xl">
+{% endif %}
+
+
+</div>
+<!-- Image 3-->
+<div class="h-full w-full  rounded-2xl shadow-sm"> 
+
+{%if ImageThree %}
+<img src="{{ ImageThree.value | image_url }}" alt="" class="h-full w-full object-cover rounded-2xl">
+{% endif %}
+</div>
+<!-- Image 4 -->
+<div class="h-full w-full  rounded-2xl col-span-2 shadow-sm"> 
+
+{%if ImageFour %}
+<img src="{{ ImageFour.value | image_url }}" alt="" class="h-full w-full object-cover aspect-video rounded-2xl">
+{% endif %}
+
+</div>
+
+
+
+</div>
+<!-- RIght Side Div  / image 5 -->
+<div class="h-full w-full  col-span-1 rounded-2xl shadow-sm">
+    
+    {%if ImageFive %}
+<img src="{{ ImageFive.value | image_url }}" alt="" class="h-full w-full object-cover rounded-2xl">
+{% endif %}
+
+</div>
+
+
+    </div>
+
+    <!--- Sub DIv Section Finish --->
+
+</div>
+
+ {% endif %}
+
+

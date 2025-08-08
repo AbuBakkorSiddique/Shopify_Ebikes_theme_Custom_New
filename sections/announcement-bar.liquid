@@ -1,0 +1,116 @@
+<style>
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .AnnouncementBarWrapper {
+    width: 100%;
+    overflow: hidden;
+    background-color: {{ section.settings.Announcement_Bar_Color }};
+    color: {{ section.settings.Announcement_Bar_text_color }};
+    padding: 5px 0;
+  }
+  @media (max-width: 1023px){
+
+
+
+    .AnnouncementBarContent {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 15s linear infinite;
+  }
+  
+  }
+  .AnnouncementBarContent {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+   
+  
+  }
+
+  .AnnouncementBarContent a {
+    margin-right: 50px;
+    font-size: 14px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  @media (min-width: 768px) {
+    .AnnouncementBarContent a {
+      font-size: 16px;
+    }
+  }
+</style>
+
+<div class="AnnouncementBarWrapper">
+  {% if section.blocks.size == 0 %}
+    <div class="h-full w-full flex justify-center items-center">
+      <p class="text-sm">Not Add Any Item</p>
+    </div>
+  {% else %}
+    <div class="AnnouncementBarContent">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'item' %}
+            <a href="{{ block.settings.Item_Url }}" class="poppins-semibold">
+              {{ block.settings.Announcemebt_item }}
+            </a>
+        {% endcase %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+
+
+
+{% schema %}
+{
+  "name": "AnnouncementBar",
+  "settings": [
+  {
+  "type": "color",
+  "id": "Announcement_Bar_Color",
+  "label": "Announcement Background Color",
+  "default":"#f6be00"
+  
+  },
+  {
+  "type": "color",
+  "id": "Announcement_Bar_text_color",
+  "label": "Text_color",
+  "default":"#000000"
+  
+  }
+
+  ],
+  "blocks": [
+    {
+      "name": "item",
+      "type": "item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "Announcemebt_item",
+          "label": "Annoumcemet Bar Iteam",
+          "default": "Add a Text"
+        },
+        {
+        "type": "url",
+        "id": "Item_Url",
+        "label": "Item Url",
+        "default":"/"
+        
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+
+
+
+
+

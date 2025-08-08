@@ -1,0 +1,195 @@
+<div class="max-w-[100vw]  mx-auto min-h-[130vh] px-[3vw] lg:px-[5vw] py-5  flex flex-col justify-center items-center gap-8">
+
+
+    <!-- First Banner -->
+
+    
+
+
+  <div class="w-full min-h-[40vh] overflow-hidden rounded-xl  relative group ">
+
+    <div class="absolute inset-0 bg-cover bg-center bg-no-repeat group-hover:scale-105 transition-transform duration-500 ease-in-out" style=" {%if section.settings.imagePikerForSingleImage %} background-image:url('{{section.settings.imagePikerForSingleImage |image_url }}');{% else %} background-image:url('{{'placeholder-images-product-3_large.png'|asset_url }}');  {%endif %} ">  </div>
+ 
+<div class="relative z-10 w-full min-h-[40vh]  p-5 flex flex-col justify-between items-start"> 
+<div class="flex flex-col">
+<h1 class="text-white text-[28px] poppins-semibold" style="color:white;"> {{ section.settings.sIngleBannerHeading }} </h1>
+<p class="text-white poppins-regular text-[16px]"> {{ section.settings.singleBannerP }} </p>
+    </div>
+
+ <a href="{{section.settings.singleButtonUrl }}">    <button class=" poppins-regular text-[16px] bg-[#f6be00] hover:bg-white hover:text-[#f6be00] rounded-2xl px-5 py-3"> {{section.settings.singleBannerButtonText }} </button> </a>
+
+
+ </div>
+
+</div>
+
+
+   
+
+    <!-- Double Banner -->
+
+    <div class="w-full min-h-[80vh]  BannerGrid  ">
+
+        <!--Left Side -->
+        <div class="col-span-2 w-full h-full min-h-[80vh]  relative overflow-hidden rounded-xl  group   ">
+
+            <div class="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat transition-transform ease-in-out duration-500 group-hover:scale-105" style="object-fit:cover;{%if section.settings.leftSideBanner %} background-image:url('{{section.settings.leftSideBanner | image_url }}'){%else %}background-image:url('{{ 'placeholder-images-product-4_large.png'|asset_url }}')  {%endif %}" > </div>
+        <!-- Overlay Text -->
+  <div class="relative z-10 flex flex-col  items-start justify-between h-full w-full p-5">
+  
+ <div class="flex flex-col ">
+    <h1 class="text-white text-[28px] poppins-semibold" style="color:white;"> {{section.settings.leftHeading }} </h1>
+    <p class="text-white poppins-regular text-[16px]">   {{section.settings.leftParagprah }}</p>
+
+ </div>
+
+ <a href="{{section.settings.leftUrl }}"> <button class="poppins-regular text-[16px] bg-[#f6be00] hover:bg-white hover:text-[#f6be00] rounded-2xl px-5 py-3"> {{ section.settings.leftButtonText }} </button> </a>
+
+  </div>
+
+ 
+        </div>
+
+            <!-- Right SIde -->
+
+            <div class="col-span-3 w-full min-h-[80vh]   rounded-xl  relative group overflow-hidden " >
+
+         <div class="absolute inset-0  group-hover:scale-105 bg-cover bg-center bg-no-repeat transition-transform duration-500 ease-in-out" style="{%if section.settings.rightSideBanner %} background-image:url('{{ section.settings.rightSideBanner | image_url }}');{% else %}  background-image:url('{{ 'placeholder-images-product-5_large.png'|asset_url }}'); {% endif %}"> </div>
+
+ <!-- Overlay Text -->
+  <div class="relative p-5 z-10 flex flex-col  items-start  justify-between h-full w-full">
+   <div class="flex flex-col ">
+    <h1 class="text-white text-[28px] poppins-semibold" style="color:white;"> {{section.settings.rightHeding }}  </h1>
+    <p class="text-white text-[16px] poppins-regular"> {{ section.settings.rightP }} </p>
+    </div>
+
+    <a href="{{section.settings.rightUrl }}">     <button class=" poppins-regular text-[16px] bg-[#f6be00] hover:bg-white hover:text-[#f6be00] rounded-2xl px-5 py-3"> {{section.settings.rightButtonText }} </button>
+ </a>
+  </div>
+
+
+
+            </div>
+
+    </div>
+
+</div>
+
+
+
+{% schema %}
+{
+"name": "BannerSection ",
+"settings": [{
+
+"type": "image_picker",
+"id": "imagePikerForSingleImage",
+"label": "Single Image Banner"
+
+},
+{
+"type": "image_picker",
+"id": "leftSideBanner",
+"label": "Left Side Banner"
+
+},
+{
+"type": "image_picker",
+"id": "rightSideBanner",
+"label": "Right Side Banner"
+
+
+},{
+"type": "text",
+"id": "rightHeding",
+"label": "Right Heading",
+"default":"Heybike In your neighbourhood"
+
+},
+{
+"type": "text",
+"id": "rightP",
+"label": "RIght Paragraph",
+"default":"Discover our dealer shops near you and experience cycling fun at first hand."
+
+},
+{
+"type": "text",
+"id": "rightButtonText",
+"label": "Right Button Text",
+"default":"Find Dealer"
+
+},{
+
+    "type": "url",
+    "id": "rightUrl",
+    "label": "RIght Url",
+    "default":"/"
+
+},
+{
+"type": "text",
+"id": "leftHeading",
+"label": "Left Heading",
+"default":"Tutorials"
+
+},
+{
+"type": "text",
+"id": "leftParagprah",
+"label": "LeftParagaraph",
+"default":"From beginner to expert, Heybike tutorials accompany you every step along the way."
+
+},
+{
+"type": "text",
+"id": "leftButtonText",
+"label": "Left Button text",
+"default":"Learn More"
+
+},
+{
+"type": "url",
+"id": "leftUrl",
+"label": "Left Url",
+"default":"/"
+
+},
+{
+"type": "text",
+"id": "sIngleBannerHeading",
+"label": "Single Banner Heaing",
+"default":"Why Heybike"
+
+},
+{
+"type": "text",
+"id": "singleBannerP",
+"label": "Single Banner P",
+"default":"To create a better, greener and more comfortable life for people."
+
+},
+{
+"type": "text",
+"id": "singleBannerButtonText",
+"label": "Single Button Text Button ",
+"default":"Learn More "
+
+},
+
+{
+
+"type": "url",
+"id": "singleButtonUrl",
+"label": "SIngle Button Url",
+"default":"/"
+
+}
+
+
+]
+
+
+}
+
+{% endschema %}

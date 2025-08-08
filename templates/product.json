@@ -1,20 +1,61 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
-  "sections": {
-    "main": {
-      "type": "product",
-      "settings": {}
-    }
+"name":"Product Page",
+"sections":{
+  "Product_Section":{
+    "type":"Product_Section"
   },
-  "order": [
-    "main"
-  ]
+  "ProductBanner_ProductPage":{
+
+  "type":"ProductBanner_ProductPage"
+  },
+  "Heading_In_Product_Page":{
+    "type":"Heading_In_Product_Page"
+  },
+  "Double_Div_video":{
+
+
+    "type":"Double_Div_video"
+  },
+  "Multy_Text_with_Video":{
+"type":"Multy_Text_with_Video"
+
+
+  },
+  "NormalBanner_Product_Page":{
+"type":"NormalBanner_Product_Page"
+
+
+  },
+  "FIve_Grid_Banner":{
+    "type":"FIve_Grid_Banner"
+  },
+  "Faq_Section":{
+
+"type":"collapsible-content"
+
+  },
+  "Shipping_LastSection":{
+
+    "type":"Shipping_LastSection"
+  }
+
+
+
+  
+},
+"order":["Product_Section",
+"ProductBanner_ProductPage",
+
+"Heading_In_Product_Page",
+"Double_Div_video",
+"Multy_Text_with_Video",
+"NormalBanner_Product_Page",
+"FIve_Grid_Banner",
+"Faq_Section",
+"Shipping_LastSection"
+
+
+]
+
+
 }

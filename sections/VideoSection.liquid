@@ -1,0 +1,29 @@
+<div class="max-w-[100vw]  flex justify-center items-center">
+  {% if section.settings.videoSelect != blank %}
+    {{ section.settings.videoSelect | video_tag:  autoplay: true, loop:true, class: 'w-full h-full' }}
+  {% else %}
+    <img
+      class="w-full h-auto object-cover"
+      src="{{ 'PlaceHolderImage.png' | asset_url }}"
+      alt="Placeholder Image"
+    />
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Homepage Video Section",
+  "settings": [
+    {
+      "type": "video",
+      "id": "videoSelect",
+      "label": "Upload video file"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video with fallback"
+    }
+  ]
+}
+{% endschema %}

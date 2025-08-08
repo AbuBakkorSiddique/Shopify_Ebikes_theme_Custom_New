@@ -1,0 +1,797 @@
+<style>
+ body{
+overflow-x:hidden;
+}
+
+
+.DextopNavBar{
+display:none;
+}
+
+@media (width>=1120px){
+.DextopNavBar{
+display:flex;
+}
+}
+
+.MobilepNavBar{
+display:flex;
+}
+@media (width>=1120px){
+.MobilepNavBar{
+display:none;
+}
+}
+
+.NavigationBarBgCOlor{
+
+background-color:{{section.settings.NavigationBarBgCOlor }} ; 
+}
+
+</style>
+
+
+<div class="max-w-[100vw]    mx-auto min-h-[14vh] px-[3vw] lg:px-[5vw]  flex justify-between items-center relative DextopNavBar NavigationBarBgCOlor" >
+
+  <!-- Logo area -->
+<a href="/">
+ <img src="{{section.settings.BrandLogo | image_url }}" alt="" class=""style="height:{{section.settings.brandlogoSize}}px;">
+
+</a>
+ <!-- Nav Items -->
+ <div class="flex flex-row justify-center items-center gap-6">
+
+  {% for block in section.blocks  %}
+{%case  block.type %}
+  {% when 'mega_Menu' %}
+<p class="text-[16px] poppins-bold cursor-pointer ParentDiv ">
+  {{ block.settings.heading  }}
+</p>
+
+<div class=" absolute z-10 w-full inset-0 min-h-[65vh] border-t p-8 border-t-slate-600 bg-white  top-full transition-transform duration-500 ease-in-out    ChildDiv" style="display:none;">
+
+<div class="w-full h-full  MegaMenuDextopGrid">
+  <!-- Links Area -->
+<div class="col-span-1 h-full w-full  flex flex-col justify-start items-start gap-5 ">
+  
+<p class="text-[26px] poppins-semibold leading-normal text-black font-bold" style="font-size:bold;"> {{ block.settings.title }} </p>
+<div class="flex flex-col justify-start items-start ">
+
+  {% for link in block.settings.megamenuLinks.links %}
+
+    <a href="{{ link.url }}">
+    <p class="text-[16px] poppins-regular font-bold" style="color:black;"> {{ link.title }} </p>
+      </a>
+
+    {% endfor %}
+
+</div>
+
+</div>
+<!-- Content Area -->
+<div class="col-span-3 h-full w-full  flex flex-col gap-5 ">
+  <!--Icons -->
+  <div class="w-full min-h-[10vh]  flex flex-row justify-between items-center">
+
+    <div class="h-full w-full  flex flex-row justify-start items-center gap-5">  <img src="{{ '2-02_3af9a508-246a-4a3f-b500-617e0a39fd93.png' |asset_url }}" alt="" class="h-[30px] w-[30px]"> <p class="text-[12px] poppins-regular"> {{ block.settings.imogi1 }} </p>  </div>
+        <div class="h-full w-full  flex flex-row justify-start items-center gap-5">  <img src="{{ '01_5139cff9-9d15-470f-94cc-48934398ef8e.png' |asset_url }}" alt="" class="h-[30px] w-[30px]">  <p class="text-[12px] poppins-regular"> {{ block.settings.imogi2 }} </p>  </div>
+    <div class="h-full w-full  flex flex-row justify-start items-center gap-5">  <img src="{{ '1-02.png' |asset_url }}" alt="" class="h-[32px] w-[30px]">  <p class="text-[12px] poppins-regular"> {{ block.settings.imogi3 }} </p>  </div>
+    <div class="h-full w-full  flex flex-row justify-start items-center gap-5">  <img src="{{ '1__1.png' |asset_url }}" alt="" class="h-[32px] w-[30px]"> <p class="text-[12px] poppins-regular"> {{ block.settings.imogi4 }} </p>  </div>
+
+  </div>
+
+  <!--- Product .3 ta -->
+
+  <div class="ThreeDiv  w-full h-full">
+
+
+    {% assign Product1 = block.settings.megaMenuProduct %}
+    {% assign Product2 = block.settings.megaMenuProduct2 %}
+    {% assign Product3 = block.settings.megaMenuProduct3 %}
+
+    <!-- first product -->
+{% if Product1 %}
+
+  <a href="{{ Product1.url }}">
+      <div class="h-full w-full  flex flex-col justify-center items-center text-center  ">
+<div class="w-full h-[30vh] group overflow-hidden relative"> 
+    <img src="{{ Product1.featured_image | image_url }}" alt="{{ Product1.title }}" class="h-full w-full inset-0 object-cover group-hover:scale-110 transition-transform duration-200 ease-in-out" loading="lazy">   
+
+  </div>
+
+      <h3 class="w-full h-[5vh] overflow-hidden text-[20px] poppins-bold "> {{ Product1.title | truncatewords:10 }} </h3>
+    <p> <span class="text-[16px] poppins-bold">{{ Product1.price | money_with_currency }} </span> <span class="text-[16px] poppins-bold"> {{ Product1.compare_at_price | money_with_currency }} </span></p>
+    
+    </div>
+
+    </a>
+
+  {% endif %}
+    <!-- Second product -->
+  {%if  Product2 %}
+<a href="{{ Product2.url }}">
+
+         <div class="h-full w-full  flex flex-col justify-center items-center text-center  ">
+<div class="w-full h-[30vh] group overflow-hidden relative"> 
+    <img src="{{ Product2.featured_image | image_url }}" alt="{{ Product2.title }}" class="h-full w-full inset-0 object-cover group-hover:scale-110 transition-transform duration-200 ease-in-out" loading="lazy">   
+
+  </div>
+
+      <h3 class="w-full h-[5vh] overflow-hidden text-[20px] poppins-bold"> {{ Product2.title | truncatewords:10 }} </h3>
+    <p class="text-[16px] poppins-bold"> <span class="">{{ Product2.price | money_with_currency }} </span> <span> {{ Product2.compare_at_price | money_with_currency }} </span></p>
+    
+    </div>
+  </a>
+
+  {% endif %}
+    <!-- THirst Product -->
+{% if Product3 %}
+
+<a href="{{ Product3.url }}">
+          <div class="h-full w-full  flex flex-col justify-center items-center text-center  ">
+<div class="w-full h-[30vh] group overflow-hidden relative"> 
+    <img src="{{ Product3.featured_image | image_url }}" alt="{{ Product3.title }}" class="h-full w-full inset-0 object-cover group-hover:scale-110 transition-transform duration-200 ease-in-out" loading="lazy">   
+
+  </div>
+
+      <h3 class="w-full h-[5vh] overflow-hidden text-[20px] poppins-bold"> {{ Product3.title | truncatewords:10 }} </h3>
+    <p class="text-[16px] poppins-bold"> <span>{{ Product3.price | money_with_currency }} </span> <span> {{ Product3.compare_at_price | money_with_currency }} </span></p>
+    
+    </div>
+  </a>
+
+  {% endif %}
+
+
+
+    </div>
+
+
+
+</div>
+<!-- Banner Area -->
+<div class="col-span-1 h-full w-full  ">
+  <a href="{{ block.settings.url_Banner }}">
+    {% if block.settings.bannerImage %}
+
+      <img src="{{ block.settings.bannerImage | image_url  }}" alt="" class="h-full w-full object-cover ">
+ 
+    {% else %}
+    <img src="{{ 'placeholder-images-product-4_large.png' | asset_url  }}" alt="" class="h-full w-full object-cover border rounded-xl ">
+
+      {% endif %}
+
+
+  </a>
+
+</div>
+  </div>
+
+
+
+</div>
+    
+  {% when 'dropDown' %}
+<div class="relative">
+
+      <p class="text-[16px] poppins-bold cursor-pointer ParentDiv ">  {{ block.settings.dropDownMenuList }}
+      </p>
+
+  <div class="absolute   w-[20vw] mt-2 h-auto p-5 top-full z-10 bg-white transition-transform duration-500 ease-in-out rounded-xl flex flex-col  ChildDiv" style="display:none;">
+     {% for  item in block.settings.dropDownMenuList.links %}
+      <a href="{{ item.url  }}">
+      <p class="text-[16px] poppins-regular uppercase"> {{ item.title  }} </p>
+        </a>
+      {% endfor %}
+      </div>
+
+  </div>
+    
+    {% when 'normal_Menu' %}
+   <a href="{{ block.settings.normalMenuUrl }}">   <p class="text-[16px] poppins-bold cursor-pointer"> {{ block.settings.normalMenuName }}  </p> </a>
+  {% else %}
+
+    <p class="text-[16px] poppins-bold cursor-pointer"> Menu Not Selected   </p>
+    
+{% endcase %}
+
+
+
+  {% endfor %}
+
+  
+
+ </div>
+
+ <!-- Cart , Search , User -->
+
+ <div class="flex flex-row justify-center items-center gap-5">
+  <span class="SearchButton"> {%render 'search_icons' %}</span>
+<a href="{{routes.account_login_url }}">    <span> {% render 'User_Icons' %} </span></a>
+<div class="CartYo">   <span> {%render 'Cart_icons' %} </span> </div>
+
+ </div>
+
+
+
+<!--- Search Bar Fixed Aarea Start  -->
+
+<div class="hidden inset-0 left-0 h-full w-full  right-0 bg-black/60  MySearchDiv flex justify-end items-center " style="z-index:9999;">
+  <div class="w-full md:w-[60%] lg:w-[35%] h-full rounded-l-2xl flex flex-col bg-white p-5 justify-start items-center gap-10" >
+ <!--- Tithle --->
+    <div class="w-full min-h-[12vh] flex flex-row justify-between  items-center border-b border-slate-300  ">
+<h2 class="poppins-semibold "> Search  </h2>
+<span class="SearchCloseButton"> {% render 'Close_Icons' %} </span>
+</div> 
+
+<!-- Search Bar -->
+
+    <form action="/search" method="get" class="w-full min-h-[10vh] rounded-2xl border flex flex-row  justify-between items-center  ">
+        <input type="text" name="q" placeholder="Search products..." class="outline-none px-3 rounded-2xl in-focus-visible:outline-none focus:rounded-2xl h-full w-full focus:outline-none " />
+        <button type="submit" class="px-6 ">{%render 'search_icons' %}</button>
+      </form>
+
+  </div>
+
+
+</div>
+
+
+
+</div>
+
+<!--------------- Mobile Menu ------------------------------------------------------>
+
+
+<div class="max-w-[100vw] mx-auto min-h-[14vh] px-[3vw] lg:px-[5vw]  flex justify-between items-center relative MobilepNavBar    NavigationBarBgCOlor" >
+
+<!-- Toggle and search -->
+<div class="flex flex-row gap-5">
+<span class="ThreeDotMobileIcon"> {% render 'ThreeDots_icons' %} </span>
+  <span class="SearchButton"> {%render 'search_icons' %}</span>
+  </div>
+
+
+  <!-- Logo area -->
+<a href="/">
+ <img src="{{section.settings.BrandLogo | image_url }}" alt="" class=""style="height:{{section.settings.brandlogoSize}}px;">
+
+  </a>
+ 
+
+ <!-- Cart , Search , User -->
+
+ <div class="flex flex-row justify-center items-center gap-5">
+ 
+  <a href="{{routes.account_login_url }}">   <span> {% render 'User_Icons' %} </span></a>
+<div class="CartYo">    <span> {%render 'Cart_icons' %} </span></div>
+
+ </div>
+
+
+<!--- Search Bar Fixed Aarea Start  -->
+
+<div class="hidden inset-0 left-0 h-full w-full  right-0 bg-black/60  MySearchDiv " style="z-index:9999;">
+  <div class="w-full md:w-[60%] lg:w-[35%] h-full rounded-l-2xl flex flex-col bg-white p-5 justify-start items-start gap-10" >
+ <!--- Tithle --->
+    <div class="w-full min-h-[12vh] flex flex-row justify-between  items-center border-b border-slate-300  ">
+<h2 class="poppins-semibold "> Search  </h2>
+<span class="SearchCloseButton"> {% render 'Close_Icons' %} </span>
+</div> 
+
+<!-- Search Bar -->
+
+    <form action="/search" method="get" class="w-full min-h-[10vh] rounded-2xl border flex flex-row  justify-between items-center  ">
+        <input type="text" name="q" placeholder="Search products..." class="outline-none px-3 rounded-2xl in-focus-visible:outline-none focus:rounded-2xl h-full w-full focus:outline-none " />
+        <button type="submit" class="px-6 ">{%render 'search_icons' %}</button>
+      </form>
+
+  </div>
+
+
+</div>
+
+
+
+<!---Search Bar Fixed Area Finish -->
+
+
+
+<!-- This is Mobile Menu Fixed Div -->
+<div class="hidden h-full w-full inset-0 left-0 right-0 bg-[#1c111163] z-50  MobileMainDivCOntent MobileDivContent">
+ <div class="flex flex-col justify-start w-[90%] bg-white h-full items-start gap-6 p-8">
+
+ <!-- Close Button -->
+
+ <span class="cursor-pointer CloseIcon"> {% render 'Close_Icons' %} </span>
+
+  {% for block in section.blocks  %}
+{%case  block.type %}
+
+<!--------------- Mega Menu ------------------>
+  {% when 'mega_Menu' %}
+<div class="flex flex-row justify-between items-center w-full MobileMegaMenuButton">
+
+  <p class="text-[22px] poppins-bold cursor-pointer  flex flex-row justify-between items-center ">   
+  
+  {{ block.settings.heading }} 
+</p>
+
+<span class="hover:bg-black hover:text-white border rounded-full p-1.5 "> {% render 'rightSmallIcons' %} </span>
+
+</div>
+<!-------- Content ------------>
+
+<div class=" hidden   inset-0  left-0 right-0  p-8  bg-white   MobileMegaMenuContent   " style="z-index:999;">
+
+<div class="w-full h-screen  overflow-y-auto">
+
+  <!---- Closing Area --->
+  <div class="w-full min-h-[10vh] flex justify-start items-center  my-3 py-3">
+<span class="MegaMenuCloseButton"> {% render 'Close_Icons' %} </span>
+  </div>
+
+<!-- Content Area -->
+<div class=" h-auto w-full flex flex-col gap-5  ">
+  <!--Icons -->
+  <div class="w-full min-h-[8vh]  flex flex-row justify-between items-center">
+
+    <div class="h-full text-center w-full  flex flex-col justify-start items-center gap-5">  <img src="{{ '2-02_3af9a508-246a-4a3f-b500-617e0a39fd93.png' |asset_url }}" alt="" class="h-[30px] w-[30px]"> <p class="text-[12px] poppins-regular"> {{ block.settings.imogi1 }} </p>  </div>
+        <div class="h-full  text-center w-full  flex flex-col justify-start items-center gap-5">  <img src="{{ '01_5139cff9-9d15-470f-94cc-48934398ef8e.png' |asset_url }}" alt="" class="h-[30px] w-[30px]">  <p class="text-[12px] poppins-regular"> {{ block.settings.imogi2 }} </p>  </div>
+    <div class="h-full w-full  text-center flex flex-col justify-start items-center gap-5">  <img src="{{ '1-02.png' |asset_url }}" alt="" class="h-[32px] w-[30px]">  <p class="text-[12px] poppins-regular"> {{ block.settings.imogi3 }} </p>  </div>
+    <div class="h-full w-full text-center flex flex-col justify-start items-center gap-5">  <img src="{{ '1__1.png' |asset_url }}" alt="" class="h-[32px] w-[30px]"> <p class="text-[12px] poppins-regular"> {{ block.settings.imogi4 }} </p>  </div>
+
+  </div>
+
+  <!--- Product .3 ta -->
+
+  <div class="  w-full h-full flex flex-col ">
+
+
+    {% assign Product1 = block.settings.megaMenuProduct %}
+    {% assign Product2 = block.settings.megaMenuProduct2 %}
+    {% assign Product3 = block.settings.megaMenuProduct3 %}
+
+    <!-- first product -->
+{% if Product1 %}
+
+  <a href="{{ Product1.url }}">
+      <div class="h-full w-full  flex flex-row justify-between items-center text-center my-3  ">
+<div class="w-full h-[30vh] group overflow-hidden relative"> 
+    <img src="{{ Product1.featured_image | image_url }}" alt="{{ Product1.title }}" class="h-full w-full inset-0 object-cover group-hover:scale-110 transition-transform duration-200 ease-in-out" loading="lazy">   
+
+  </div>
+
+  <div class="flex flex-col ">
+    <h3 class="w-full h-[5vh] overflow-hidden text-[20px] poppins-bold "> {{ Product1.title | truncatewords:10 }} </h3>
+    <p> <span class="text-[16px] poppins-bold">{{ Product1.price | money_with_currency }} </span> </p>
+    
+  </div>
+    </div>
+
+    </a>
+
+  {% endif %}
+    <!-- Second product -->
+  {%if  Product2 %}
+<a href="{{ Product2.url }}">
+
+         <div class="h-full w-full  flex flex-row justify-between items-center text-center  my-3 ">
+<div class="w-full h-[30vh] group overflow-hidden relative"> 
+    <img src="{{ Product2.featured_image | image_url }}" alt="{{ Product2.title }}" class="h-full w-full inset-0 object-cover group-hover:scale-110 transition-transform duration-200 ease-in-out" loading="lazy">   
+
+  </div>
+
+   <div class="flex flex-col ">
+   <h3 class="w-full h-[5vh] overflow-hidden text-[20px] poppins-bold"> {{ Product2.title | truncatewords:10 }} </h3>
+    <p class="text-[16px] poppins-bold"> <span class="">{{ Product2.price | money_with_currency }} </span></p>
+    
+   </div>
+    </div>
+  </a>
+
+  {% endif %}
+    <!-- THirst Product -->
+{% if Product3 %}
+
+<a href="{{ Product3.url }}">
+          <div class="h-full w-full  flex flex-row justify-between items-center text-center my-3 ">
+<div class="w-full h-[30vh] group overflow-hidden relative"> 
+    <img src="{{ Product3.featured_image | image_url }}" alt="{{ Product3.title }}" class="h-full w-full inset-0 object-cover group-hover:scale-110 transition-transform duration-200 ease-in-out" loading="lazy">   
+
+  </div>
+
+<div class="flex flex-col">
+
+        <h3 class="w-full h-[5vh] overflow-hidden text-[20px] poppins-bold"> {{ Product3.title | truncatewords:10 }} </h3>
+    <p class="text-[16px] poppins-bold"> <span>{{ Product3.price | money_with_currency }} </span></p>
+    
+
+</div>
+    </div>
+  </a>
+
+  {% endif %}
+
+
+
+    </div>
+
+
+
+</div>
+
+  <!-- Links Area -->
+<div class=" h-auto w-full  flex flex-col justify-start items-start gap-5 ">
+  
+<p class="text-[26px] poppins-semibold leading-normal text-black font-bold" style="font-size:bold;"> {{ block.settings.title }} </p>
+<div class="flex flex-col justify-start items-start ">
+
+  {% for link in block.settings.megamenuLinks.links %}
+
+    <a href="{{ link.url }}">
+    <p class="text-[16px] poppins-regular font-bold" style="color:black;"> {{ link.title }} </p>
+      </a>
+
+    {% endfor %}
+
+</div>
+
+</div>
+
+<!-- Banner Area -->
+<div class=" min-h-[40vh] w-full my-8 ">
+  <a href="{{ block.settings.url_Banner }}">
+    {% if block.settings.bannerImage %}
+
+      <img src="{{ block.settings.bannerImage | image_url  }}" alt="" class="h-full w-full object-cover ">
+ 
+    {% else %}
+    <img src="{{ 'placeholder-images-product-4_large.png' | asset_url  }}" alt="" class="h-full w-full object-cover border rounded-xl ">
+
+      {% endif %}
+
+
+  </a>
+
+</div>
+  </div>
+
+
+
+</div>
+    
+  {% when 'dropDown' %}
+<div class="relative w-full">
+
+      <div class="flex flex-row w-full justify-between items-center">
+     <p class="text-[22px] poppins-bold cursor-pointer ParentDiv ">  {{ block.settings.dropDownMenuList }}
+      </p>
+      {% comment %} <span class="hover:bg-black hover:text-white border rounded-full p-1.5"> {% render 'rightSmallIcons' %} </span> {% endcomment %}
+
+
+        </div>
+
+
+  <div class="absolute   w-[20vw] mt-2 h-auto p-5 top-full z-10 bg-white transition-transform duration-500 ease-in-out rounded-xl flex flex-col  ChildDiv" style="display:none;">
+     {% for  item in block.settings.dropDownMenuList.links %}
+      <a href="{{ item.url  }}">
+      <p class="text-[16px] poppins-regular"> {{ item.title }} </p>
+        </a>
+      {% endfor %}
+      </div>
+
+  </div>
+    
+    {% when 'normal_Menu' %}
+   <a href="{{ block.settings.normalMenuUrl }}">   <p class="text-[22px] poppins-bold cursor-pointer"> {{ block.settings.normalMenuName }}  </p> </a>
+
+  
+  
+  {% else %}
+
+    <p class="text-[16px] poppins-bold cursor-pointer"> Menu Not Selected   </p>
+    
+{% endcase %}
+
+
+
+  {% endfor %}
+
+ </div>
+  </div>
+
+
+
+</div>
+
+
+{% schema %}
+{
+  "name": "Mega Menu",
+  "settings": [
+      {
+"type": "color",
+"id":"NavigationBarBgCOlor",
+"label":"Navigation Bg Color",
+"default":"#ffffff"
+  
+  },
+    {
+    
+    "type":"image_picker",
+    "id": "BrandLogo",
+    "label": "Brand Logo"
+    
+    },
+    {
+    "type": "range",
+    "id": "brandlogoSize",
+    "label": "Brand Logo Size",
+     "max": 100,
+     "min": 10,
+     "step": 10,
+     "default":20
+    
+    }
+  ],
+  "blocks": [
+{
+"type": "mega_Menu",
+"name":"Mega Menu",
+"limit":1,
+"settings": [
+
+  {
+  "type": "text",
+  "id": "heading",
+  "label": "Menu Name ",
+  "default":"E-Bikes"
+  
+  },
+  {
+  "type": "text",
+  "id": "title",
+  "label": "Title ",
+  "default":"Find the world with Heybike"
+  
+  
+  },
+  {
+  
+  "type": "link_list",
+  "id": "megamenuLinks",
+  "label": "Mega Menu Link"
+  
+  },
+  {
+  "type": "text",
+  "id": "imogi1",
+  "label": "First",
+  "default":"Free shipping"
+  
+  },
+    {
+  "type": "text",
+  "id": "imogi2",
+  "label": "Second",
+  "default":"After-sales service"
+  
+  },
+  {
+  "type": "text",
+  "id": "imogi3",
+  "label": "THirt",
+  "default":"1 Year warranty"
+  
+  },
+  {
+  "type": "text",
+  "id": "imogi4",
+  "label": "Four",
+  "default":"VAT Included"
+  
+  },
+  {
+  "type": "product",
+  "id": "megaMenuProduct",
+  "label": "Select Menga Menu Product"
+  
+  },
+  {
+  "type": "product",
+  "id": "megaMenuProduct2",
+  "label": "Select Menga Menu Product2"
+  
+  },
+  {
+  "type": "product",
+  "id": "megaMenuProduct3",
+  "label": "Select Menga Menu Product3"
+  
+  },
+  {
+  "type": "image_picker",
+  "id": "bannerImage",
+  "label": "Banner Image"
+  
+  },
+  {
+  "type":"url",
+  "id": "url_Banner",
+  "label": "Banner Url ",
+  "default":"/"
+  
+  }
+]
+},
+{
+"type": "dropDown",
+"name":"Drop Down Menu",
+"limit":5,
+"settings": [
+{
+
+"type": "text",
+"id": "dropdownmenuname",
+"label": "Drop Down Menu Name",
+"default":"DropDownMenu"
+
+},
+{
+"type": "link_list",
+"id": "dropDownMenuList",
+"label": "Drop Down Menu Select"
+
+}
+]
+
+
+},
+{
+"type": "normal_Menu",
+"name":"Normal Menu",
+"limit":5,
+"settings": [
+{
+"type": "url",
+"id": "normalMenuUrl",
+"label": "Normal Menu Url",
+"default":"/"
+
+},
+{
+"type": "text",
+"id": "normalMenuName",
+"label": "Normal Menu Name",
+"default":"NormalMenu"
+
+}
+
+]
+
+
+}
+
+
+  ],
+  "presets": [
+    {
+      "name": "Mega Menu"
+    }
+  ]
+}
+{% endschema %}
+
+ <script>
+
+
+
+    const parentDivs = document.querySelectorAll(".ParentDiv");
+  const childDivs = document.querySelectorAll(".ChildDiv");
+
+  parentDivs.forEach((parent, index) => {
+    const child = childDivs[index]; // pair them by index
+
+    parent.addEventListener("mouseover", () => {
+      child.style.display = "block";
+          child.style.display = "fixed";
+    
+    });
+
+    parent.addEventListener("mouseleave", () => {
+      setTimeout(() => {
+        if (!child.matches(":hover")) {
+          child.style.display = "none";
+        }
+      }, 100);
+    });
+
+    child.addEventListener("mouseenter", () => {
+      child.style.display = "block";
+    });
+
+    child.addEventListener("mouseleave", () => {
+      child.style.display = "none";
+    });
+  });
+
+
+
+
+
+
+  // Mobile Js 
+
+  const CloseIcon = document.querySelector('.CloseIcon');
+  const ThreeDotMobileIcon = document.querySelector(".ThreeDotMobileIcon")
+  const MobileMainDivCOntent = document.querySelector(".MobileMainDivCOntent")
+
+CloseIcon.addEventListener("click",()=>{
+
+MobileMainDivCOntent.classList.remove("fixed");
+MobileMainDivCOntent.classList.remove('MobileDivContentShow')
+
+MobileMainDivCOntent.classList.add('hidden');
+MobileMainDivCOntent.classList.add("MobileDivContentHide")
+
+
+
+})
+
+ThreeDotMobileIcon.addEventListener('click',()=>{
+
+MobileMainDivCOntent.classList.remove("hidden");
+MobileMainDivCOntent.classList.remove('MobileDivContentHide');
+MobileMainDivCOntent.classList.add('fixed')
+MobileMainDivCOntent.classList.add('MobileDivContentShow')
+
+})
+
+
+
+// Search Icons Logic 
+const SearchDivs = document.querySelectorAll('.MySearchDiv');
+const SearchButtons = document.querySelectorAll('.SearchButton');
+const SearchCloseButtons = document.querySelectorAll('.SearchCloseButton');
+
+SearchButtons.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    SearchDivs[index]?.classList.remove('hidden');
+    SearchDivs[index]?.classList.add('fixed');
+  });
+});
+
+SearchCloseButtons.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    SearchDivs[index]?.classList.remove('fixed');
+    SearchDivs[index]?.classList.add('hidden');
+  });
+});
+
+
+// Mobile Mega Menu Content 
+
+const MobileMegaMenuButton=document.querySelector('.MobileMegaMenuButton');
+const MobileMegaMenuContent=document.querySelector('.MobileMegaMenuContent');
+const MegaMenuCloseButton=document.querySelector('.MegaMenuCloseButton')
+
+MobileMegaMenuButton.addEventListener('click',()=>{
+
+MobileMegaMenuContent.classList.remove('hidden');
+MobileMegaMenuContent.classList.add('fixed')
+
+})
+
+MegaMenuCloseButton.addEventListener('click',()=>{
+
+MobileMegaMenuContent.classList.remove('fixed');
+MobileMegaMenuContent.classList.add('hidden')
+
+})
+
+
+
+
+
+</script>
